@@ -133,7 +133,20 @@ En branchant un port de SW3 à la place de PC1, comme quelqu'un qui brancherait 
 %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0, putting Gi1/0 in err-disable state
 ```
 
-Remise en service : **supprimer d'abord la cause**, puis `shutdown` et `no shutdown`. La récupération automatique (`errdisable recovery cause bpduguard`) existe, mais si la cause reste, elle masque le problème.
+![SW2 Gi1/0 relié à SW3 Gi1/1 : le port passe en err-disabled](images/bpduguard-err-disabled.png)
+
+**Remise en service :** manuellement, il faut **supprimer d'abord la cause**, puis faire `shutdown` et `no shutdown`. Pour tester la **récupération automatique**, j'ai activé :
+
+```
+errdisable recovery cause bpduguard
+errdisable recovery interval 60
+```
+
+Ce test montre bien son piège. Tant que le switch restait branché, le port **revenait puis retombait** à chaque cycle : la capture ci-dessus montre une tentative de récupération à 02:29:18, puis une nouvelle mise en err-disabled **une seconde plus tard**, au premier BPDU reçu. Une fois PC1 rebranché, la tentative suivante a réussi :
+
+![Récupération automatique : une fois la cause supprimée, Gi1/0 repasse à up](images/bpduguard-recovery.png)
+
+La récupération automatique est utile sur un site sans technicien, mais si la cause reste, elle **masque le problème** au lieu de le résoudre.
 
 ---
 
