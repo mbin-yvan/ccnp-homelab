@@ -35,7 +35,7 @@ Chaque lab est réalisé sur mon propre homelab. Il est documenté étape par é
 
 Je cherche un **premier poste en réseau** en Belgique.
 
-- LinkedIn : [mon profil](www.linkedin.com/in/yvan-mbin)
+- LinkedIn : [mon profil]()
 
 ---
 
