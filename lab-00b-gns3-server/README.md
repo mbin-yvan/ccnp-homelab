@@ -78,7 +78,11 @@ qm set 100 --boot order=virtio0
 
 ### 4. Démarrer et fixer l'IP
 
-`qm start 100`, puis la console affiche **`KVM support available: True`** : la virtualisation imbriquée fonctionne. L'adresse obtenue par DHCP est remplacée par une **IP fixe**, puisque c'est l'adresse que le client utilisera, dans `/etc/netplan/90_gns3vm_static_netcfg.yaml` :
+`qm start 100`, puis la console affiche **`KVM support available: True`** : la virtualisation imbriquée fonctionne.
+
+![Console de la GNS3 VM : KVM support available: True, IP 192.168.0.251, port 80](images/kvm-support-true.png)
+
+L'adresse obtenue par DHCP est remplacée par une **IP fixe**, puisque c'est l'adresse que le client utilisera, dans `/etc/netplan/90_gns3vm_static_netcfg.yaml` :
 
 ```yaml
 network:
@@ -126,7 +130,9 @@ En YAML, **l'indentation définit la hiérarchie** : des espaces, jamais de tabu
 - Le fichier `/opt/gns3/server/gns3_server.conf` ne contenait **aucune ligne d'authentification** : les identifiants saisis dans l'assistant étaient ignorés, et tout appareil du réseau pouvait piloter le serveur. L'ajout de `auth = True`, d'un utilisateur et d'un mot de passe dédiés a réglé ce point. Le navigateur demande désormais des identifiants.
 - **Limite connue :** le serveur parle en HTTP, donc sans chiffrement. Il ne doit jamais être exposé sur Internet : un accès extérieur passera par un VPN.
 
-**Sauvegarde :** un snapshot Proxmox **avec la RAM**, pris sur un état propre, permet de revenir en arrière en un clic.
+**Sauvegarde :** deux snapshots Proxmox **avec la RAM** permettent de revenir en arrière en un clic : **BP**, l'état propre juste après l'installation, puis **SC**, l'état sécurisé.
+
+![Snapshots de la VM 100 dans Proxmox : BP, puis SC](images/snapshots-proxmox.png)
 
 ---
 
