@@ -35,8 +35,8 @@ Chaque lab est réalisé sur mon propre homelab. Il est documenté étape par é
 
 Je cherche un **premier poste en réseau** en Belgique.
 
-- LinkedIn : [mon profil](https://www.linkedin.com/in/TON-URL/)
+- LinkedIn : [mon profil](www.linkedin.com/in/yvan-mbin)
 
 ---
 
-> **À propos des images Cisco :** ce dépôt ne contient aucune image logicielle Cisco. Il ne contient que mes configurations et ma documentation.
+
