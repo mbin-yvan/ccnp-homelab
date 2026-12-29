@@ -105,6 +105,8 @@ Méthode : ping continu de PC1 vers PC2 pendant les coupures.
 | A bis | `shutdown` d'un membre de Po12, **des deux côtés** | **1** |
 | B | `shutdown` de tout Po12, **des deux côtés** | **1** |
 
+![Test B : shutdown de Po12 sur SW1 et SW2, et un seul ping perdu (icmp_seq=1045) sur PC1](images/test-b-reconvergence.png)
+
 **Test B :** SW2 a fait passer son root port de Po12 à **Po23 (coût 6 = 3 + 3)**, et SW3 a débloqué son Po23, en moins de 2 secondes. Avec l'ancien STP 802.1D, la coupure aurait duré **jusqu'à 50 secondes** (Max Age, puis Listening et Learning).
 
 ### Incident : le trou noir du test A
@@ -116,6 +118,9 @@ Méthode : ping continu de PC1 vers PC2 pendant les coupures.
 | **Observation** | Au bout d'environ 90 secondes, LACP a bien suspendu le port sur SW2 (`(s)`), mais le trafic n'a pas repris. **Hypothèse non vérifiée :** l'IOSvL2, marqué « Experimental », n'a pas recalculé sa répartition |
 | **Vérification** | Un `shutdown` **aux deux extrémités**, qui simule un vrai câble coupé : **un seul ping perdu** |
 | **Leçons** | Dans GNS3, une coupure de câble se simule **des deux côtés**. Et en production, face à une panne à sens unique (fibre, liaison opérateur), seul un protocole comme LACP peut détecter le problème : **en mode `on`, le trou noir serait permanent** |
+
+
+![Test A bis : un membre de Po12 coupé des deux côtés, un seul ping perdu (icmp_seq=486)](images/test-a-bis-ping.png)
 
 ---
 
