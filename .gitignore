@@ -1,0 +1,18 @@
+# Images Cisco et disques virtuels
+*.qcow2
+*.bin
+*.image
+*.vmdk
+*.ova
+*.iso
+
+# Archives
+*.tgz
+*.tar.gz
+*.tar.xz
+*.zip
+*.rar
+
+# Fichiers système de Windows
+Thumbs.db
+desktop.ini
